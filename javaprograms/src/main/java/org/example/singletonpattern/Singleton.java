@@ -1,7 +1,21 @@
 package org.example.singletonpattern;
+import java.io.Serializable;
 
-public class Singleton {
-    static void main() {
-        System.out.println("Singleton pattern is a software design pattern that restricts the instantiation of a class to a single");
+public class Singleton implements Serializable,Cloneable{
+    private static Singleton singleton;
+
+    private Singleton(){
+
+    }
+
+    public static Singleton getInstance(){
+        if(singleton==null){
+            singleton= new Singleton();
+        }
+        return singleton;
+    }
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
     }
 }
